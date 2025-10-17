@@ -7,7 +7,7 @@ REST API для управления балансом счёта. Баланс �
 ### 1) Поднять PostgreSQL (docker-compose)
 
 ```bash
-docker compose up -d
+docker-compose up
 ```
 
 Создаст БД `balance` с пользователем/паролем `balance/balance` на `localhost:5432`.
@@ -15,8 +15,6 @@ docker compose up -d
 ### 2) Собрать и запустить приложение
 
 ```bash
-./mvnw spring-boot:run
-# или
 mvn spring-boot:run
 ```
 
@@ -35,30 +33,11 @@ Swagger UI: http://localhost:8080/swagger-ui/index.html
   {
     "type": "deposit",    // или "withdraw"
     "amount": 100.0,
-    "currency": "EUR",
-    "timestamp": "2025-10-17T12:00:00Z" // опционально
+    "currency": "EUR"
   }
   ```
 
-## Детали реализации
-
-- Таблицы создаются миграцией Flyway `V1__init.sql`.
-- UUID транзакций генерируются на сервере.
-- Баланс вычисляется как сумма всех транзакций, конвертированных в USD.
-- Конвертация: множим на курс к USD (см. `app.currency.rates` в `application.yml`).
-
-## Docker
-
-Собрать образ приложения:
-```bash
-mvn -DskipTests package
-java -jar target/balance-api-1.0.0.jar
-# или
-mvn spring-boot:build-image
-docker run -p 8080:8080 --network host balance-api:1.0.0
-```
-
-## Пример запроса
+## Примеры запроса
 
 ```bash
 curl -X POST http://localhost:8080/balances -H "Content-Type: application/json" -d '{ "name":"main-account" }'
