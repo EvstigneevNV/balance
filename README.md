@@ -43,4 +43,5 @@ Swagger UI: http://localhost:8080/swagger-ui/index.html
 curl -X POST http://localhost:8080/balances -H "Content-Type: application/json" -d '{ "name":"main-account" }'
 curl -X POST http://localhost:8080/balances/main-account/transactions -H "Content-Type: application/json" -d '{ "type":"deposit","amount":100,"currency":"EUR" }'
 curl http://localhost:8080/balances/main-account
+curl -X POST http://localhost:8080/balances/main-account/transactions
 ```
